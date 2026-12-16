@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>はじめてのWeb制作｜かつプロ</title>
+  <meta name="description" content="プログラミング未経験の方へ。HTML・CSS・JavaScriptの基礎を、無料・登録なし・1レッスン5分で。パソコンとブラウザだけで、最初の1行を書いてみましょう。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <p class="logo">かつプロ</p>
+      <p class="header-page">はじめてのWeb制作</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. ファーストビュー -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="hero-target">プログラミング未経験の方へ</p>
+          <h1 class="hero-title">最初の1行から、<br>つくる人へ。</h1>
+          <p class="hero-lead">
+            Webページは、HTML・CSS・JavaScriptの3つでできています。<br class="pc-only">
+            かつプロの「はじめてのWeb制作」で、まずは1行書いてみませんか？
+          </p>
+          <ul class="hero-points">
+            <li><span class="point-label">料金</span>無料</li>
+            <li><span class="point-label">時間</span>1レッスン5分</li>
+            <li><span class="point-label">必要なもの</span>パソコンとブラウザだけ</li>
+          </ul>
+          <div class="cta">
+            <a href="#" class="cta-button">最初の1行を書いてみる</a>
+            <p class="cta-note"><svg class="icon-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>無料・登録なし・5分</p>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="mini-editor">
+            <div class="mini-editor-bar"><span></span><span></span><span></span><em class="term-name">index.html</em></div>
+            <pre class="mini-editor-code"><code><span class="t-tag">&lt;h1&gt;</span>はじめての1行<span class="t-tag">&lt;/h1&gt;</span></code></pre>
+          </div>
+          <svg class="mini-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="mini-browser">
+            <div class="mini-editor-bar"><span></span><span></span><span></span></div>
+            <p class="mini-browser-h1">はじめての1行</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 悩み -->
+    <section class="worries">
+      <div class="container">
+        <h2 class="section-title">こんなふうに思っていませんか？</h2>
+        <ul class="worry-list">
+          <li class="worry-bubble">「何から始めればいいのか、<br>まったく分からない…」</li>
+          <li class="worry-bubble">「プログラミングって、<br>なんだか難しそう…」</li>
+          <li class="worry-bubble">「数学が苦手だけど、<br>自分にもできるのかな…」</li>
+        </ul>
+        <p class="worries-answer">
+          大丈夫です。最初に学ぶのは、<strong>Webページをつくるための3つだけ</strong>。<br class="pc-only">
+          書いたものがすぐ画面に表示されるので、1行ずつ「できた！」を確かめながら進められます。
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. 学ぶこと3つ -->
+    <section class="learn">
+      <div class="container">
+        <h2 class="section-title">学ぶのは、この3つ</h2>
+        <p class="section-lead">書くコード（コンピューターへの指示）と、ブラウザでの表示結果をセットで見てみましょう。</p>
+
+        <article class="lang-card">
+          <div class="lang-head">
+            <span class="label label-html">HTML</span>
+            <h3 class="lang-title">ページの骨組みをつくる</h3>
+          </div>
+          <p class="lang-desc">文字・画像・リンクなど、ページに「何を置くか」を決めます。<br>
+            <code class="inline">&lt;h1&gt;</code> のような<strong>タグ（文字を囲む目印）</strong>で、「ここは見出し」と伝えます。</p>
+          <div class="code-pair">
+            <div class="code-box">
+              <p class="box-label">書くコード</p>
+              <div class="term">
+                <div class="term-bar"><span></span><span></span><span></span><em class="term-name">index.html</em></div>
+                <pre><code><span class="t-tag">&lt;h1&gt;</span>こんにちは<span class="t-tag">&lt;/h1&gt;</span></code></pre>
+              </div>
+            </div>
+            <div class="result-box">
+              <p class="box-label">表示結果</p>
+              <div class="result-screen">
+                <p class="demo-h1">こんにちは</p>
+              </div>
+              <p class="result-caption">大きな見出しが表示されます</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="lang-card">
+          <div class="lang-head">
+            <span class="label label-css">CSS</span>
+            <h3 class="lang-title">見た目を整える</h3>
+          </div>
+          <p class="lang-desc">色・大きさ・配置など、ページの「見た目」を決めます。<br>
+            「どこを」「どう変えるか」を書くだけで、デザインが変わります。</p>
+          <div class="code-pair">
+            <div class="code-box">
+              <p class="box-label">書くコード</p>
+              <div class="term">
+                <div class="term-bar"><span></span><span></span><span></span><em class="term-name">style.css</em></div>
+                <pre><code><span class="t-sel">h1</span> {
+  <span class="t-prop">color</span>: <span class="t-val">orange</span>;
+}</code></pre>
+              </div>
+            </div>
+            <div class="result-box">
+              <p class="box-label">表示結果</p>
+              <div class="result-screen">
+                <p class="demo-h1 demo-h1-orange">こんにちは</p>
+              </div>
+              <p class="result-caption">見出しがオレンジ色になります</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="lang-card">
+          <div class="lang-head">
+            <span class="label label-js">JavaScript</span>
+            <h3 class="lang-title">動きをつける</h3>
+          </div>
+          <p class="lang-desc">「クリックしたら反応する」など、ページに「動き」をつけます。<br>
+            右のボタンを実際に押してみてください。</p>
+          <div class="code-pair">
+            <div class="code-box">
+              <p class="box-label">書くコード</p>
+              <div class="term">
+                <div class="term-bar"><span></span><span></span><span></span><em class="term-name">script.js</em></div>
+                <pre><code><span class="t-com">// ボタンが押されたら</span>
+<span class="t-var">button</span>.<span class="t-func">onclick</span> = () =&gt; {
+  <span class="t-com">// 文字を表示する</span>
+  <span class="t-var">message</span>.<span class="t-prop">textContent</span> = <span class="t-str">"ようこそ！"</span>;
+};</code></pre>
+              </div>
+            </div>
+            <div class="result-box">
+              <p class="box-label">表示結果</p>
+              <div class="result-screen">
+                <button type="button" class="demo-button" id="demoButton">押してみる</button>
+                <p class="demo-message" id="demoMessage" aria-live="polite"></p>
+              </div>
+              <p class="result-caption">ボタンを押すと「ようこそ！」と表示されます</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. 学ぶとできること -->
+    <section class="works">
+      <div class="container">
+        <h2 class="section-title">3つを組み合わせると、こんなページがつくれます</h2>
+        <div class="work-grid">
+
+          <article class="work-card">
+            <div class="mock" aria-hidden="true">
+              <div class="mock-bar"><span></span><span></span><span></span></div>
+              <div class="mock-body mock-profile">
+                <div class="mp-avatar"></div>
+                <div class="mp-name"></div>
+                <div class="mp-line"></div>
+                <div class="mp-line short"></div>
+                <div class="mp-tags"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <h3 class="work-title">自己紹介ページ</h3>
+            <p class="work-desc">名前・好きなこと・SNSへのリンクをまとめた、あなただけの1ページ。</p>
+            <div class="labels"><span class="label label-html">HTML</span><span class="label label-css">CSS</span></div>
+          </article>
+
+          <article class="work-card">
+            <div class="mock" aria-hidden="true">
+              <div class="mock-bar"><span></span><span></span><span></span></div>
+              <div class="mock-body mock-shop">
+                <div class="ms-hero"><span>Bakery</span></div>
+                <div class="ms-menu"><i></i><i></i><i></i></div>
+                <div class="mp-line"></div>
+              </div>
+            </div>
+            <h3 class="work-title">お店の紹介ページ</h3>
+            <p class="work-desc">カフェやパン屋さんの、メニュー・営業時間・地図をのせたページ。</p>
+            <div class="labels"><span class="label label-html">HTML</span><span class="label label-css">CSS</span></div>
+          </article>
+
+          <article class="work-card">
+            <div class="mock" aria-hidden="true">
+              <div class="mock-bar"><span></span><span></span><span></span></div>
+              <div class="mock-body mock-portfolio">
+                <div class="mf-filter"><i class="on"></i><i></i><i></i></div>
+                <div class="mf-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <h3 class="work-title">ポートフォリオ（作品集）ページ</h3>
+            <p class="work-desc">つくった作品を並べて、クリックで絞り込んだり拡大したりできるページ。</p>
+            <div class="labels"><span class="label label-html">HTML</span><span class="label label-css">CSS</span><span class="label label-js">JavaScript</span></div>
+          </article>
+
+          <article class="work-card">
+            <div class="mock" aria-hidden="true">
+              <div class="mock-bar"><span></span><span></span><span></span></div>
+              <div class="mock-body mock-event">
+                <div class="me-date">12.20</div>
+                <div class="me-title"></div>
+                <div class="me-count"><i></i><i></i><i></i></div>
+                <div class="me-btn"></div>
+              </div>
+            </div>
+            <h3 class="work-title">イベント告知ページ・LP</h3>
+            <p class="work-desc">開催日までのカウントダウンなど、動きのある告知ページ。LP（1枚で完結する紹介ページ）もつくれます。</p>
+            <div class="labels"><span class="label label-html">HTML</span><span class="label label-css">CSS</span><span class="label label-js">JavaScript</span></div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 学んだ人の声：実際の声が集まったら追加する（架空の声は載せない） -->
+
+    <!-- 6. よくある質問 -->
+    <section class="faq">
+      <div class="container container-narrow">
+        <h2 class="section-title">よくある質問</h2>
+
+        <details class="faq-item">
+          <summary>数学が苦手でも大丈夫？<svg class="faq-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
+          <div class="faq-answer">
+            <p>大丈夫です。HTMLとCSSでは、計算はほとんど使いません。JavaScriptも、最初は「ボタンを押したら文字を出す」のような、足し算レベルまでで十分です。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>なぜHTML・CSS・JavaScriptから始めるの？<svg class="faq-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
+          <div class="faq-answer">
+            <p>書いた結果がすぐブラウザに表示されて、「できた！」が目で見て分かるからです。また、この3つはすべてのWebページで使われているので、学んだことがそのまま身近なものづくりにつながります。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>パソコンのスペックは？<svg class="faq-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
+          <div class="faq-answer">
+            <p>特別な性能は必要ありません。ブラウザ（ChromeやSafariなど、インターネットを見るためのアプリ）が動くパソコンなら始められます。ソフトのインストールも不要です。</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 7. CTA（ページ最後） -->
+    <section class="final-cta">
+      <div class="container">
+        <div class="final-cta-box">
+        <h2 class="final-cta-title">さあ、最初の1行を書いてみよう</h2>
+        <p class="final-cta-lead">パソコンとブラウザがあれば、今すぐ始められます。</p>
+        <div class="cta">
+          <a href="#" class="cta-button">最初の1行を書いてみる</a>
+          <p class="cta-note"><svg class="icon-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>無料・登録なし・5分</p>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-logo">かつプロ｜はじめてのWeb制作</p>
+      <dl class="footer-info">
+        <div><dt>運営</dt><dd>かつプロ</dd></div>
+        <!-- TODO: 問い合わせ先メールアドレスが決まったら差し替える -->
+        <div><dt>お問い合わせ</dt><dd>準備中</dd></div>
+      </dl>
+      <p class="copyright"><small>&copy; 2026 かつプロ</small></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
