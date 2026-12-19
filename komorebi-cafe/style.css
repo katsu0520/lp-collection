@@ -1,0 +1,598 @@
+/* =========================================================
+   珈琲と焼き菓子「こもれび」 LP
+   スマホファースト：基本はスマホ用、@media で広い画面を上書き
+   ========================================================= */
+
+/* ---------- デザイントークン ---------- */
+:root {
+  /* 配色（メイン・サブ・アクセント＋文字） */
+  --kinari: #F5EFE6;          /* メイン：生成り（背景） */
+  --coffee-brown: #8B6B4A;    /* サブ：見出し・区切り線 */
+  --terracotta: #B84A33;      /* アクセント：予約ボタンだけ */
+  --espresso-ink: #2B2520;    /* 文字 */
+
+  --surface-card: #FFFDF9;
+  --surface-warm: #F6F0E7;
+  --border-subtle: #D2C4B8;
+  --text-muted: #675C53;
+  --on-terracotta: #FFFFFF;
+  --on-coffee-brown: #FFFFFF;
+
+  /* 余白 */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-section: 48px;
+
+  /* 角丸 */
+  --radius: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* フォント */
+  --font-display: "Shippori Mincho", serif;
+  --font-body: "Noto Sans JP", sans-serif;
+
+  /* 中央1列の最大幅 */
+  --content-width: 680px;
+}
+
+/* ---------- リセット・土台 ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--kinari);
+  color: var(--espresso-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto; /* width/height属性は比率の予約にだけ使う */
+}
+
+hr {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--coffee-brown);
+  opacity: 0.3;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- 文字スタイル ---------- */
+.text-display {
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 40px;
+  letter-spacing: 0.25px;
+  font-weight: 700;
+  color: var(--coffee-brown);
+  text-wrap: balance;
+}
+
+.text-headline-lg {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 38px;
+  letter-spacing: 0.25px;
+  font-weight: 600;
+  color: var(--coffee-brown);
+}
+
+.text-headline-md {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 32px;
+  font-weight: 600;
+}
+
+.text-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+
+.text-body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 26px;
+  letter-spacing: 0.2px;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.text-label-lg {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.3px;
+  font-weight: 600;
+}
+
+.text-label-sm {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.2px;
+  font-weight: 500;
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-brown {
+  color: var(--coffee-brown);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- アイコン（Material Symbols） ---------- */
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* ---------- ページ全体 ---------- */
+.page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* PC用・両端の装飾（スマホ・タブレットでは非表示） */
+.side-deco {
+  display: none;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 192px;
+  overflow: hidden;
+  opacity: 0.25;
+  pointer-events: none;
+  color: var(--coffee-brown);
+}
+
+.side-deco svg {
+  width: 100%;
+  height: 100%;
+}
+
+.side-deco--left {
+  left: 0;
+}
+
+.side-deco--right {
+  right: 0;
+}
+
+/* ---------- ヘッダー ---------- */
+.site-header {
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-lg) var(--space-md);
+  display: flex;
+  justify-content: center;
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.site-header__name {
+  letter-spacing: 0.025em;
+}
+
+/* ---------- メイン（中央1列） ---------- */
+.main {
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section);
+  padding-bottom: var(--space-section);
+}
+
+.divider {
+  padding: 0 var(--space-lg);
+}
+
+/* ---------- ファーストビュー ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-lg);
+}
+
+.hero__photo-wrap {
+  width: 100%;
+}
+
+.hero__photo {
+  width: 100%;
+  overflow: hidden;
+  background: var(--surface-warm);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hero__photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.hero__body {
+  padding: 0 var(--space-lg);
+  max-width: 65ch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.hero__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: var(--space-sm);
+}
+
+/* 予約ボタン：スマホでは画面下に固定 */
+.reserve-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  width: 100%;
+  padding: var(--space-md);
+  display: flex;
+  justify-content: center;
+  background: var(--kinari);
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* ---------- ボタン ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.3px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 150ms ease-out;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--coffee-brown);
+  outline-offset: 2px;
+}
+
+.btn--primary {
+  width: 100%;
+  padding: var(--space-sm) var(--space-xl);
+  background: var(--terracotta);
+  color: var(--on-terracotta);
+}
+
+.btn--secondary {
+  width: 100%;
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--coffee-brown);
+  color: var(--on-coffee-brown);
+}
+
+.btn--icon {
+  min-width: 44px;
+  padding: 0;
+  background: var(--surface-card);
+  color: var(--coffee-brown);
+  border: 1px solid var(--border-subtle);
+  border-radius: 9999px;
+  font-size: 24px;
+  transition: background-color 150ms ease-out;
+}
+
+.btn--icon:hover {
+  opacity: 1;
+  background: var(--surface-warm);
+}
+
+/* ---------- そのほかのメニュー ---------- */
+.menu {
+  padding: 0 var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.menu__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+/* スマホ：小さな正方形の写真＋文字の横長カード */
+.menu-card {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--space-md);
+  height: 100%;
+  padding: var(--space-md);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.menu-card__photo {
+  width: 96px;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface-warm);
+}
+
+.menu-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.menu-card__text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* ---------- ご来店のご案内 ---------- */
+.info {
+  padding: 0 var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.info-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.info-card__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.info-card__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+}
+
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  color: var(--coffee-brown);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.map-link:hover {
+  opacity: 0.8;
+}
+
+.info-card__note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* ---------- フッター ---------- */
+.site-footer {
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  /* 下に固定した予約ボタンと重ならない分だけあける */
+  padding: var(--space-md) var(--space-lg) 96px;
+}
+
+/* ---------- 予約モーダル ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+  background: rgba(43, 37, 32, 0.5);
+}
+
+.modal__panel {
+  width: 100%;
+  max-width: 448px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.form__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.form__input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  background: var(--kinari);
+  color: var(--espresso-ink);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 16px;
+}
+
+.form__input:focus {
+  outline: 2px solid var(--coffee-brown);
+  outline-offset: 1px;
+}
+
+/* =========================================================
+   タブレット以上（768px〜）
+   ========================================================= */
+@media (min-width: 768px) {
+  .text-display {
+    font-size: 40px;
+    line-height: 52px;
+    letter-spacing: 0.5px;
+  }
+
+  .hero__photo-wrap {
+    padding: 0 var(--space-lg);
+  }
+
+  .hero__photo {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  /* 予約ボタン：固定をやめて、写真の近くに置く */
+  .reserve-bar {
+    position: static;
+    width: auto;
+    padding: var(--space-sm) 0 0;
+    background: transparent;
+    border-top: 0;
+  }
+
+  .btn--primary {
+    width: auto;
+    min-width: 240px;
+  }
+
+  /* メニュー：3列、写真が上のカード */
+  .menu__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .menu-card {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .menu-card__photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+
+  .info-card__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-footer {
+    padding-bottom: var(--space-xl);
+  }
+}
+
+/* =========================================================
+   PC（1024px〜）：両端に装飾を出す
+   ========================================================= */
+@media (min-width: 1024px) {
+  .side-deco {
+    display: block;
+  }
+}
+
+/* 動きを減らす設定の人には、アニメーションを止める */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
