@@ -162,7 +162,7 @@
           <span class="material-symbols-outlined icon" aria-hidden="true">close</span>
         </button>
       </div>
-      <p class="text-body">ご希望の日時と人数をお選びください。看板メニューの取り置きもあわせて承ります。</p>
+      <br id="reserve-intro" class="text-body">ご希望の日時と人数をお選びください。</br>看板メニューの取り置きもあわせて承ります。</p>
       <form id="reserve-form" class="form">
         <label class="form__field">
           <span class="text-label-sm text-brown">ご来店日</span>
@@ -179,7 +179,12 @@
         </label>
         <button type="submit" class="btn btn--secondary">この内容で予約を確定する</button>
       </form>
-      <p id="reserve-success" class="text-body text-brown" hidden>ご予約を承りました。ご来店を心よりお待ちしております。</p>
+      <!-- 予約完了（送信後にフォームと入れ替えて表示） -->
+      <div id="reserve-success" class="reserve-success" hidden>
+        <p class="text-title text-brown">ご予約を承りました</p>
+        <p class="text-body">ご来店を心よりお待ちしております。</p>
+        <button id="done-reserve-btn" class="btn btn--secondary" type="button">閉じる</button>
+      </div>
     </div>
   </div>
 
