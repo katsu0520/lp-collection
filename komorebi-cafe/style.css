@@ -519,6 +519,13 @@ hr {
   font-size: 16px;
 }
 
+/* 日付欄：ブラウザ（特に iOS Safari）独自の最小幅ではみ出すのを防ぐ */
+input[type="date"].form__input {
+  min-width: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 .form__input:focus {
   outline: 2px solid var(--coffee-brown);
   outline-offset: 1px;
