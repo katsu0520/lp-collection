@@ -32,3 +32,8 @@
     doneBtn.focus();
   });
 })();
+
+var dateInput = document.getElementById('reserve-date');
+var now = new Date();
+var pad = function (n) { return String(n).padStart(2, '0'); };
+dateInput.min = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
