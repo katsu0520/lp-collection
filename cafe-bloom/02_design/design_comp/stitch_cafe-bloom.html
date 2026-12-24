@@ -1,0 +1,546 @@
+<!DOCTYPE html><html lang="ja" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Bloom — 日常に、ひとさじの静かな贅沢を。</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'terracotta': '#C4956A',
+        'on-terracotta': '#2D1600',
+        'terracotta-soft': '#FFEEE1',
+        'beige': '#F5EFE6',
+        'dark-brown': '#3D2B1F',
+        'success': '#2E6B4F',
+        'on-success': '#FFFFFF',
+        'warning': '#9A6700',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#3D2B1F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F1DFD3',
+        'light-on-primary-container': '#231A12',
+        'light-secondary': '#7D5630',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEEE1',
+        'light-on-secondary-container': '#2D1600',
+        'light-surface': '#F5EFE6',
+        'light-on-surface': '#3D2B1F',
+        'light-surface-container-lowest': '#FFFBFF',
+        'light-surface-container-low': '#FBF6EE',
+        'light-surface-container': '#EDE5D8',
+        'light-surface-container-high': '#E7E2D9',
+        'light-on-surface-variant': '#685C52',
+        'light-outline': '#9D8E83',
+        'light-outline-variant': '#D4C3B7',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Noto Sans JP"', 'sans-serif'],
+        'title': ['"Noto Sans JP"', 'sans-serif'],
+        'body': ['"Noto Sans JP"', 'sans-serif'],
+        'label': ['"Noto Sans JP"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['26px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'accordion-toggle': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'accordion-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'accordion-toggle': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .accordion-icon { transform: rotate(180deg); }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- ヘッダー (Header) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="#top" class="flex items-baseline gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm">
+          <span class="font-display text-headline-sm text-light-on-surface tracking-tight" data-design-text-token="headline-sm">Café Bloom</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="メインナビゲーション" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#features" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="body-md">特徴</a>
+          <a href="#menu" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="body-md">メニュー・料金</a>
+          <a href="#faq" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="body-md">よくあるご質問</a>
+          <a href="#visit" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="body-md">店舗案内</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#reserve" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-lg">席を予約する</span>
+          </a>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span id="mobile-menu-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" hidden class="md:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-page-margin py-gutter-lg">
+        <nav aria-label="モバイルナビゲーション" class="flex flex-col gap-gutter-md">
+          <a href="#features" class="mobile-nav-link font-body text-body-lg text-light-on-surface py-gutter-xs" data-design-text-token="body-lg">特徴</a>
+          <a href="#menu" class="mobile-nav-link font-body text-body-lg text-light-on-surface py-gutter-xs" data-design-text-token="body-lg">メニュー・料金</a>
+          <a href="#faq" class="mobile-nav-link font-body text-body-lg text-light-on-surface py-gutter-xs" data-design-text-token="body-lg">よくあるご質問</a>
+          <a href="#visit" class="mobile-nav-link font-body text-body-lg text-light-on-surface py-gutter-xs" data-design-text-token="body-lg">店舗案内</a>
+          <a href="#reserve" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mobile-nav-link mt-gutter-sm inline-flex items-center justify-center px-gutter-xl py-gutter-md rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">席を予約する</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- FV (First View) — PC: 2カラム / SP: 1カラム -->
+      <section class="border-b border-light-outline-variant bg-light-surface">
+        <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-2xl md:py-section">
+          <div class="grid grid-cols-1 md:grid-cols-2 items-center gap-gutter-xl md:gap-gutter-2xl">
+            <div class="flex flex-col items-start gap-gutter-lg">
+              <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-sm" class="font-display text-label-sm uppercase text-light-secondary">Specialty Coffee &amp; Patisserie</span>
+
+              <div class="flex flex-col gap-gutter-md">
+                <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">Savor the Quiet Bloom of Morning.</h1>
+                <p data-component-id="typography-headline-jp" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-balance">日常に、ひとさじの静かな贅沢を。</p>
+              </div>
+
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+                忙しい毎日の中で、深呼吸できるお気に入りの場所を。丁寧に淹れたシングルオリジンコーヒーと毎朝焼き上げる季節のスイーツで、心ほどけるひとときをお届けします。
+              </p>
+
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <a href="#reserve" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
+                  <span data-design-text-token="label-lg">席を予約する</span>
+                </a>
+
+                <a href="#menu" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-sm border border-light-primary bg-transparent text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span data-design-text-token="label-lg">メニューを見る</span>
+                </a>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-lg pt-gutter-sm border-t border-light-outline-variant w-full">
+                <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">schedule</span>
+                  <span class="font-body text-body-sm" data-design-text-token="body-sm">8:00 – 20:00（年中無休）</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">location_on</span>
+                  <span class="font-body text-body-sm" data-design-text-token="body-sm">表参道駅より徒歩4分</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-full">
+              <div class="overflow-hidden rounded border border-light-outline-variant bg-light-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC6LMCY_uQjvPqcudXCbMdIM070_-K7XEaAY4nD6EcEnN1ixcmsAoceZhDqqhAMG-Q2-Pz3JC78KNxJ_7TCBLRKNP-yfZ4KwRH55U3-MGnP95amWFKHKIOBg7Z7TAgqB6yKRZNcB9podeXlyaIiI51xwFm9FnseIvRxGoIwO3rS0cEL_8fk-VgcWdtKpoNOVKzr94Ubtqut-Kg0epGt8v6A-sPbmZkoOubhoq_RZ652K5aslVs" alt="朝日差し込むCafé Bloomのテーブルに並ぶ、テラコッタのカップに入ったハンドドリップコーヒーと季節の焼き菓子" class="w-full aspect-[4/3] object-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 特徴3点 (3 Features) — PC: 2カラム / SP: 1カラム -->
+      <section id="features" class="border-b border-light-outline-variant bg-light-surface-container-low">
+        <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-2xl md:py-section flex flex-col gap-gutter-2xl">
+          <div class="grid grid-cols-1 md:grid-cols-2 items-end gap-gutter-md border-b border-light-outline-variant pb-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-display text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">Why Café Bloom</span>
+              <h2 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Three Commitments</h2>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              朝のコーヒーから午後のご褒美スイーツ、仕事の合間の静かな時間まで。毎日通いたくなる3つのこだわりをご紹介します。
+            </p>
+          </div>
+
+          <!-- Feature 01 -->
+          <article class="grid grid-cols-1 md:grid-cols-2 items-center gap-gutter-xl md:gap-gutter-2xl">
+            <div class="overflow-hidden rounded border border-light-outline-variant bg-light-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDBdQ1tPAdwn4MVZynyqJWtbIcXHYDysgSS276D58NdJOqZCb4yx-VSw3x25kwIEdnMFPuxgLU2xYpwX40ga8myvgk4Mm-kz7hk4L4UF32QUtJaBcuLbNcpU_eI4lV4BA3wC4UoY4fmn6TOUmUZT3CU2-KBlQU83Ntv0qqN2QyYis_Bo4F9_b03jbk5v77ggLCiCgw2XEN3nkamtFXACLZSUDpPON46XOhIhGgQAAkI0G8BYy5jCg" alt="バリスタが一杯ずつ丁寧にハンドドリップでコーヒーを淹れる様子" class="w-full aspect-[4/3] object-cover">
+            </div>
+            <div class="flex flex-col gap-gutter-md">
+              <span class="font-display text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">01 / Single Origin Coffee</span>
+              <h3 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">
+                豆の個性を引き出す、一杯ずつのハンドドリップ
+              </h3>
+              <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+                世界各地のマイクロロットから厳選したシングルオリジン豆を、週替わりでご用意。花のような香りや果実の甘みを感じる浅煎りから、ミルクに合う深煎りまで、その日の気分に合わせてお選びいただけます。カフェインレス（デカフェ）も常時ご用意しています。
+              </p>
+            </div>
+          </article>
+
+          <!-- Feature 02 -->
+          <article class="grid grid-cols-1 md:grid-cols-2 items-center gap-gutter-xl md:gap-gutter-2xl pt-gutter-xl border-t border-light-outline-variant">
+            <div class="overflow-hidden rounded border border-light-outline-variant bg-light-surface-container-lowest md:order-2">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCgeYq2s4etRcCN4kfOfohDHK9lgIO_kCN7SK5cLdVIs9CxQWbr-Qp4hz7VYMH1iHkewmi68eaO6j4u52q8I0Z_SW83nYk7aAv-LM1yI4e945jKNixYDe5umq3wSnd6AM41YBKm-tZcrjSsj2ILruUM_BEptglcbve9MOFYz9vgKeXMtajU86aPJOBOl1nvpxaSfUIlv0pODkXa_B15VEX8gfVGb6HqSwqh_TJyBLuypqI4bVI" alt="テラコッタのプレートに盛り付けられた季節のフルーツタルトと焼き立てクロワッサン" class="w-full aspect-[4/3] object-cover">
+            </div>
+            <div class="flex flex-col gap-gutter-md md:order-1">
+              <span class="font-display text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">02 / Artisanal Patisserie</span>
+              <h3 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">
+                毎朝店内で焼き上げる、季節のタルトと焼き菓子
+              </h3>
+              <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+                フランス産発酵バターと国産小麦を使い、甘さを控えめに仕上げたパティスリー。朝は香ばしいクロワッサンやスコーン、午後には旬のフルーツを使ったタルトがショーケースに並びます。お持ち帰り用のギフトボックスも人気です。
+              </p>
+            </div>
+          </article>
+
+          <!-- Feature 03 -->
+          <article class="grid grid-cols-1 md:grid-cols-2 items-center gap-gutter-xl md:gap-gutter-2xl pt-gutter-xl border-t border-light-outline-variant">
+            <div class="overflow-hidden rounded border border-light-outline-variant bg-light-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWB5AKwL9P-NBt16odttQO5rS_ipS3FSx41y2fOfrjCs3rp6WWfFdZupOTTqNwNI_cITDmSP6g4Rs0fIzllUTTN9PiTCvGxkdvQRcDjwFIgvXJxDdM1TzgH-DsyUNMl9dNEIlacaJH08K7zZfksX7HYER_Kf-ILtn3vwqzJP_TOWDReMwGk-4e5TNZRv61IfaOTIRVzks1aJ6l-cYvH_TSV7LBnqydYKVp9LWGXsrBEwd2fl_EJg" alt="柔らかい自然光が差し込む、木とリネンを基調とした落ち着いたカフェ店内" class="w-full aspect-[4/3] object-cover">
+            </div>
+            <div class="flex flex-col gap-gutter-md">
+              <span class="font-display text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">03 / Calm Sanctuary</span>
+              <h3 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">
+                ひとり時間も会話も心地よい、光と木の静かな空間
+              </h3>
+              <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+                自然光が柔らかく差し込む窓際席や、ゆったりとしたリネンソファ席を配置。おひとりでの読書やリモートワークに嬉しいWi-Fi・電源完備のカウンター席もご用意しており、平日の朝活から休日のご友人とのランチまで幅広くお過ごしいただけます。
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 料金・メニュー (Pricing) — PC: 2カラム / SP: 1カラム -->
+      <section id="menu" class="border-b border-light-outline-variant bg-light-surface">
+        <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-2xl md:py-section flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-1 md:grid-cols-2 items-end gap-gutter-md border-b border-light-outline-variant pb-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-display text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">Signature Menu &amp; Pricing</span>
+              <h2 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Menu &amp; Sets</h2>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              時間帯や気分に合わせて選べる人気のセットメニューとドリンクをご用意しています。表示価格はすべて税込です。
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Menu Card 1 -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col justify-between bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-display text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">08:00 – 11:00 Morning</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-body-sm" data-design-text-token="body-sm">朝限定</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">モーニング・ブルームセット</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  焼き立ての発酵バタークロワッサン、季節のフルーツヨーグルト、お好みのハンドドリップコーヒーまたはカフェラテのセット。
+                </p>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-baseline justify-between">
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">セット価格（税込）</span>
+                <span class="font-display text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">¥1,180</span>
+              </footer>
+            </article>
+
+            <!-- Menu Card 2 (Featured) -->
+            <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="h-full flex flex-col justify-between bg-light-surface-container border border-terracotta rounded p-gutter-xl gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-display text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">11:00 – 18:00 Afternoon</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-terracotta text-on-terracotta font-label text-body-sm" data-design-text-token="body-sm">一番人気</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">アフタヌーン・ペアリングセット</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  ショーケースから選べる季節のフルーツタルトと、バリスタがペアリングをご提案するスペシャルティコーヒーまたは紅茶のセット。
+                </p>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-baseline justify-between">
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">セット価格（税込）</span>
+                <span class="font-display text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">¥1,480</span>
+              </footer>
+            </article>
+
+            <!-- Menu Card 3 -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col justify-between bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-display text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">All Day / Hand Drip</span>
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">シングルオリジン・ハンドドリップ</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  エチオピア・コロンビアなど週替わりの厳選豆4種からセレクト。テイクアウトや2杯目のおかわり割引（¥380）もございます。
+                </p>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-baseline justify-between">
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">1杯（税込）</span>
+                <span class="font-display text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">¥720</span>
+              </footer>
+            </article>
+
+            <!-- Menu Card 4 -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col justify-between bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-display text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">Relax / Caffeine-Free</span>
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">季節のハーブティー＆スコーン</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  有機カモミールやローズヒップをブレンドしたハーブティーと、クロテッドクリームを添えた自家製全粒粉スコーンのセット。
+                </p>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-baseline justify-between">
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">セット価格（税込）</span>
+                <span class="font-display text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">¥1,280</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ (よくあるご質問) — PC: 2カラム / SP: 1カラム -->
+      <section id="faq" class="border-b border-light-outline-variant bg-light-surface-container-low">
+        <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-2xl md:py-section">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl md:gap-gutter-2xl items-start">
+            <div class="flex flex-col gap-gutter-md">
+              <span class="font-display text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">F.A.Q</span>
+              <h2 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Frequently Asked Questions</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+                初めてご来店いただくお客様からよく寄せられるご質問をまとめました。その他ご不明な点がございましたら、お電話またはInstagramのDMにてお気軽にお問い合わせください。
+              </p>
+            </div>
+
+            <!-- COMPONENT: accordion-group -->
+            <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="divide-y divide-light-outline-variant border-y border-light-outline-variant">
+              <details class="py-gutter-lg" open>
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm">
+                  <span class="font-title text-title-md text-light-on-surface text-balance" data-design-text-token="title-md">予約なしでも来店できますか？</span>
+                  <span class="material-symbols-outlined accordion-icon text-[20px] text-light-secondary transition-transform duration-accordion-toggle ease-accordion-toggle" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-md pr-gutter-xl">
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    はい、お席に空きがある場合はご予約なしでもそのままご案内しております。土日祝の午後（13:00〜16:00）や2名様以上でのご利用は、事前の席予約をおすすめしております。
+                  </p>
+                </div>
+              </details>
+
+              <details class="py-gutter-lg">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm">
+                  <span class="font-title text-title-md text-light-on-surface text-balance" data-design-text-token="title-md">Wi-Fiや電源コンセントは利用できますか？</span>
+                  <span class="material-symbols-outlined accordion-icon text-[20px] text-light-secondary transition-transform duration-accordion-toggle ease-accordion-toggle" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-md pr-gutter-xl">
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    はい、店内のカウンター席（8席）を中心に電源コンセントと高速Wi-Fiを完備しております。平日のテレワークや資格の勉強、読書などにも静かにご利用いただけます。
+                  </p>
+                </div>
+              </details>
+
+              <details class="py-gutter-lg">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm">
+                  <span class="font-title text-title-md text-light-on-surface text-balance" data-design-text-token="title-md">テイクアウトやデカフェの対応はありますか？</span>
+                  <span class="material-symbols-outlined accordion-icon text-[20px] text-light-secondary transition-transform duration-accordion-toggle ease-accordion-toggle" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-md pr-gutter-xl">
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    すべてのドリンクと焼き菓子はテイクアウト可能です。また、カフェインを控えたい方向けに、スイスウォーター製法のデカフェコーヒーやノンカフェインのハーブティーもご用意しています。
+                  </p>
+                </div>
+              </details>
+
+              <details class="py-gutter-lg">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm">
+                  <span class="font-title text-title-md text-light-on-surface text-balance" data-design-text-token="title-md">利用できるお支払い方法を教えてください。</span>
+                  <span class="material-symbols-outlined accordion-icon text-[20px] text-light-secondary transition-transform duration-accordion-toggle ease-accordion-toggle" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-md pr-gutter-xl">
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    各種クレジットカード（Visa / Mastercard / JCB / Amex）、交通系ICカード、PayPayなどのQRコード決済、および現金がご利用いただけます。
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA (Call To Action) — PC: 2カラム / SP: 1カラム -->
+      <section id="reserve" class="bg-light-primary text-light-on-primary">
+        <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-2xl md:py-section">
+          <div class="grid grid-cols-1 md:grid-cols-2 items-center gap-gutter-xl md:gap-gutter-2xl">
+            <div class="flex flex-col items-start gap-gutter-md">
+              <span class="font-display text-label-sm uppercase text-terracotta" data-design-text-token="label-sm">First Visit Invitation</span>
+              <h2 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-primary text-balance">Begin Your Morning at Café Bloom.</h2>
+              <p class="font-body text-body-lg text-light-primary-container max-w-prose text-pretty" data-design-text-token="body-lg">
+                初めてご来店いただくお客様へ。Webから事前の席予約をしていただくと、お好きな焼き菓子（フィナンシェまたはマドレーヌ）を1点プレゼントいたします。
+              </p>
+            </div>
+
+            <div class="bg-light-surface-container-lowest text-light-on-surface rounded p-gutter-xl flex flex-col gap-gutter-lg border border-light-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-display text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">Reservation &amp; Access</span>
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">ご来店・お席のご予約</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  おひとり様のお席から、ご友人とのランチ・ティータイムまで1分で簡単にご予約いただけます。
+                </p>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-gutter-md">
+                <a href="#visit" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-sm bg-terracotta text-on-terracotta font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
+                  <span data-design-text-token="label-lg">Webで席を予約する</span>
+                </a>
+                <a href="#visit" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-sm border border-light-primary bg-transparent text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span data-design-text-token="label-lg">アクセスを見る</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- フッター (Footer) — PC: 2カラム / SP: 1カラム -->
+    <footer id="visit" class="bg-light-surface border-t border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-2xl flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-start">
+          <div class="flex flex-col gap-gutter-md">
+            <span class="font-display text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Café Bloom</span>
+            <div class="flex flex-col gap-gutter-xs text-light-on-surface-variant">
+              <p class="font-body text-body-md" data-design-text-token="body-md">〒107-0062 東京都港区南青山5-12-8 1F</p>
+              <p class="font-body text-body-md" data-design-text-token="body-md">東京メトロ「表参道駅」B1出口より徒歩4分</p>
+              <p class="font-body text-body-md tabular-nums" data-design-text-token="body-md">営業時間：8:00 – 20:00（L.O. 19:30 / 年中無休）</p>
+              <p class="font-body text-body-md tabular-nums" data-design-text-token="body-md">TEL：03-6455-0192</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-display text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">Contents</span>
+              <ul class="flex flex-col gap-gutter-xs">
+                <li><a href="#features" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change" data-design-text-token="body-md">3つの特徴</a></li>
+                <li><a href="#menu" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change" data-design-text-token="body-md">メニュー・料金</a></li>
+                <li><a href="#faq" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change" data-design-text-token="body-md">よくあるご質問</a></li>
+                <li><a href="#reserve" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change" data-design-text-token="body-md">お席のご予約</a></li>
+              </ul>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-display text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">Connect</span>
+              <ul class="flex flex-col gap-gutter-xs">
+                <li><a href="#reserve" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change" data-design-text-token="body-md">Instagram</a></li>
+                <li><a href="#reserve" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change" data-design-text-token="body-md">LINE公式アカウント</a></li>
+                <li><a href="#visit" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change" data-design-text-token="body-md">プライバシーポリシー</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg border-t border-light-outline-variant flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">© 2026 Café Bloom. All rights reserved.</p>
+          <p class="font-display text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Quiet Luxury &amp; Specialty Coffee</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var menu = document.getElementById('mobile-menu');
+      var icon = document.getElementById('mobile-menu-icon');
+      if (!toggle || !menu || !icon) return;
+
+      toggle.addEventListener('click', function () {
+        var isHidden = menu.hasAttribute('hidden');
+        if (isHidden) {
+          menu.removeAttribute('hidden');
+          toggle.setAttribute('aria-expanded', 'true');
+          toggle.setAttribute('aria-label', 'メニューを閉じる');
+          icon.textContent = 'close';
+        } else {
+          menu.setAttribute('hidden', '');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.setAttribute('aria-label', 'メニューを開く');
+          icon.textContent = 'menu';
+        }
+      });
+
+      var links = document.querySelectorAll('.mobile-nav-link');
+      links.forEach(function (link) {
+        link.addEventListener('click', function () {
+          menu.setAttribute('hidden', '');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.setAttribute('aria-label', 'メニューを開く');
+          icon.textContent = 'menu';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
